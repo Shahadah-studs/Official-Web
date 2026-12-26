@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/SHSElite .png?v=final">
+    <title>Privacy Policy // Shahadah Studios Elite</title>
+    <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-strike"></div>
+    </div>
+
+    <div id="main-site">
+        <header>
+            <nav>
+                <a href="index.html" class="mini-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-primary)">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    SHAHADAH STUDIOS ELITE
+                </a>
+                <div class="nav-right">
+                    <div class="studio-status">
+                        <span class="status-dot"></span>
+                        <span>All Systems Operational</span>
+                    </div>
+                    <ul>
+                        <li><a href="index.html#projects" class="nav-link">Releases</a></li>
+                        <li><a href="changelog.html" class="nav-link">Changelog</a></li>
+                        <li><a href="owner.html" class="nav-link">Our Team</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="back-row">
+                <a href="index.html" class="back-btn">&larr; Return to Homepage</a>
+            </div>
+
+            <div class="page-header">
+                <div class="hero-badge">&#10022; Data &amp; Security Architecture</div>
+                <h1>Privacy Policy</h1>
+                <p class="subtitle">How Shahadah Studios Elite protects user privacy across our standalone web apps, utilities, and browser games.</p>
+                <span class="meta-date">Effective Date: December 26, 2026</span>
+            </div>
+
+            <section class="privacy-panel">
+                <div class="panel-label">01 // Zero-Bloat Privacy Philosophy</div>
+                <h2>Client-Side First Engineering</h2>
+                <p>Shahadah Studios Elite builds standalone, lightweight web applications designed to run directly in your browser without invasive tracking scripts, third-party ad networks, or hidden data brokers.</p>
+                <p>Whenever possible—such as in <strong>QuranHTML Generator</strong>, <strong>QuranHTML App</strong>, and <strong>BackRooms Web Lvl 0</strong>—processing happens locally on your own device.</p>
+            </section>
+
+            <section class="privacy-panel">
+                <div class="panel-label">02 // Information We Process</div>
+                <h2>Minimal Operational Data</h2>
+                <p>Depending on which Shahadah Studios Elite service you use, limited technical or user-submitted data may be processed strictly to make the service function:</p>
+                <ul class="privacy-list">
+                    <li><strong>Real-Time Messaging (Voax):</strong> Messages, display names, and room identifiers are transmitted solely to deliver low-latency chat between gamers.</li>
+                    <li><strong>Local Food Orders (PA Halal Kitchen):</strong> Contact details or order requests you voluntarily submit are used strictly to fulfill your local order inquiry.</li>
+                    <li><strong>Browser Storage:</strong> Some tools use local browser storage (<code>localStorage</code>) to save your settings, game progress, or preferences directly on your device.</li>
+                </ul>
+            </section>
+
+            <section class="privacy-panel">
+                <div class="panel-label">03 // Hosting &amp; Infrastructure</div>
+                <h2>Third-Party Edge Hosting</h2>
+                <p>Our web properties are deployed across reputable edge hosting providers (such as Vercel, Stormkit, and Wasmer). These hosts may automatically log standard, non-identifying connection metadata (such as IP address, browser type, and request timestamps) to maintain DDoS protection, uptime, and server security.</p>
+            </section>
+
+            <section class="privacy-panel">
+                <div class="panel-label">04 // Your Control &amp; Contact</div>
+                <h2>Data Removal &amp; Inquiries</h2>
+                <p>We never sell, rent, or trade user data. You can clear any locally stored preferences at any time through your browser settings. For privacy questions or data deletion requests regarding interactive services like Voax or PA Halal Kitchen, reach out through our official studio channels listed on the <a href="owner.html" style="color: var(--accent-primary); text-decoration: none;">Our Team</a> page.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div><span class="footer-brand">Shahadah Studios Elite</span> &mdash; Independent Web &amp; Game Architecture.</div>
+                <div class="footer-links">
+                    <a href="index.html">Homepage</a>
+                    <a href="changelog.html">Changelog</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="owner.html">Our Team</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.privacy-panel').forEach(panel => {
+            panel.addEventListener('mousemove', e => {
+                const rect = panel.getBoundingClientRect();
+                panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+    </script>
+</body>
+</html>
