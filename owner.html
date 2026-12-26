@@ -3,253 +3,624 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Ownership // Shahadah Studios Elite</title>
     <link rel="icon" type="image/png" href="/SHSElite .png?v=final">
-    
+    <title>Studio Ownership // Shahadah Studios Elite</title>
     <style>
-        /* ==================================================================
-           👑 1:1 AUTHENTIC BLOXDLABS REMASTER (GOLD & METALLIC BLACK)
-           ================================================================== */
         :root {
-            --bg-metallic: #08080b;
-            --surface-panel: #0f0f14;
-            --gold-primary: #d4af37;
-            --gold-glow: rgba(212, 175, 55, 0.15);
-            --text-main: #ffffff;
-            --text-muted: #8e8e9f;
-            --neon-green: #23bf73;
+            --bg-color: #030305;
+            --surface-color: rgba(14, 16, 23, 0.75);
+            --surface-hover: rgba(20, 23, 34, 0.9);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --gold-accent: #fbbf24;
+            --neon-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
         }
 
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
-            background-color: var(--bg-metallic);
+            background-color: var(--bg-color);
             color: var(--text-main);
-            font-family: 'Courier New', monospace;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             overflow-x: hidden;
-        }
-
-        /* MASTER WINDOW CANVAS - CLEAN BACKGROUND WITH NO OUTER BORDER */
-        .workspace-canvas {
-            width: 100%;
-            max-width: 700px;
-            margin: 40px 20px;
-            background-color: var(--surface-panel);
-            padding: 35px;
+            min-height: 100vh;
             position: relative;
         }
 
-        /* NAVIGATION CONTROL LINK */
-        .navigation-row {
-            margin-bottom: 25px;
+        /* --- AMBIENT STUDIO LIGHTING & ARCHITECTURE --- */
+        .studio-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
         }
 
-        .back-link {
-            font-size: 12px;
-            color: var(--gold-primary);
-            text-decoration: none;
-            border: 1px solid var(--gold-primary);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: background-color 0.2s, color 0.2s;
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
         }
 
-        .back-link:hover {
-            background-color: var(--gold-primary);
-            color: var(--bg-metallic);
+        .light-beam {
+            position: absolute;
+            width: 55vw;
+            height: 55vw;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.16;
+            will-change: transform, opacity;
         }
 
-        /* HEADER FRAME */
+        .beam-1 {
+            top: -20%;
+            left: -10%;
+            background: radial-gradient(circle, var(--accent-primary), transparent 70%);
+            animation: driftBeam1 16s ease-in-out infinite alternate;
+        }
+
+        .beam-2 {
+            top: 25%;
+            right: -15%;
+            background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+            animation: driftBeam2 20s ease-in-out infinite alternate;
+        }
+
+        .light-strike {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 44%,
+                rgba(56, 189, 248, 0.04) 48%,
+                rgba(129, 140, 242, 0.07) 50%,
+                rgba(56, 189, 248, 0.04) 52%,
+                transparent 56%
+            );
+            animation: lightSweep 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes driftBeam1 {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.14; }
+            50% { opacity: 0.22; }
+            100% { transform: translate(18vw, 12vh) scale(1.15); opacity: 0.12; }
+        }
+
+        @keyframes driftBeam2 {
+            0% { transform: translate(0, 0) scale(1.1); opacity: 0.12; }
+            50% { opacity: 0.2; }
+            100% { transform: translate(-20vw, -10vh) scale(0.95); opacity: 0.15; }
+        }
+
+        @keyframes lightSweep {
+            0% { transform: translateX(-35%) translateY(-10%); }
+            50% { transform: translateX(35%) translateY(10%); }
+            100% { transform: translateX(-35%) translateY(-10%); }
+        }
+
+        /* --- MAIN LAYOUT --- */
+        #main-site {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeInSite 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeInSite {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphic Sticky Header */
         header {
-            border-bottom: 2px solid var(--gold-primary);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(3, 3, 5, 0.65);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        header h1 {
-            color: var(--gold-primary);
-            margin: 0;
-            font-size: 24px;
-            letter-spacing: 0.5px;
-            font-weight: bold;
+        .mini-logo {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.8px;
+            text-decoration: none;
         }
 
-        .status-badge {
-            font-size: 11px;
-            color: var(--neon-green);
-            font-weight: bold;
-            border: 1px solid var(--neon-green);
-            padding: 4px 10px;
-            border-radius: 4px;
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .studio-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 5px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--neon-green);
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav a.nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+
+        nav a.nav-link:hover,
+        nav a.nav-link.active {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border-color);
+        }
+
+        /* --- MAIN CONTENT CONTAINER --- */
+        main {
+            max-width: 920px;
+            width: 100%;
+            margin: 56px auto 0;
+            padding: 0 24px 80px 24px;
+            flex: 1;
+        }
+
+        .back-row {
+            margin-bottom: 32px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-primary);
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.06);
+            transform: translateX(-3px);
+        }
+
+        .page-header {
+            margin-bottom: 44px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(56, 189, 248, 0.07);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 100px;
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
-        /* SECTION HEADER CONFIGURATIONS */
-        .grid-title {
-            color: var(--gold-primary);
-            font-size: 14px;
-            font-weight: bold;
+        h1 {
+            font-size: clamp(2.1rem, 5vw, 3.2rem);
+            font-weight: 850;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* --- STUDIO GLASS CARDS WITH SPOTLIGHT --- */
+        .studio-panel {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin-bottom: 24px;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            animation: cardReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .studio-panel:nth-of-type(1) { animation-delay: 0.2s; }
+        .studio-panel:nth-of-type(2) { animation-delay: 0.35s; }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .studio-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                500px circle at var(--mouse-x) var(--mouse-y),
+                rgba(56, 189, 248, 0.1),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .studio-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .studio-panel:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.06);
+        }
+
+        .studio-panel:hover::before,
+        .studio-panel:hover::after {
+            opacity: 1;
+        }
+
+        .panel-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--accent-primary);
             margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .grid-title::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 14px;
-            background-color: var(--gold-primary);
-        }
-
-        /* PERSONNEL POSITION ROW GRIDS */
-        .personnel-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 35px;
-        }
-
-        /* 1:1 SHARP GRID PROFILE BOX - THIS PRESERVES YOUR GOLD NAMEPLATE BORDER */
-        .personnel-node {
-            background-color: var(--bg-metallic);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-left: 4px solid var(--gold-primary);
-            padding: 16px 22px;
-            border-radius: 4px;
+        /* Founder Node */
+        .founder-card {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .personnel-node:hover {
-            border-color: var(--gold-primary);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.1);
-        }
-
-        .personnel-identity {
-            color: var(--text-main);
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-
-        .personnel-assignment {
-            color: var(--neon-green);
-            font-size: 11px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 1px solid rgba(35, 191, 115, 0.3);
-            padding: 4px 8px;
-            border-radius: 3px;
-            background-color: rgba(35, 191, 115, 0.05);
-        }
-
-        /* MANIFESTO AND DIVISION BLOCKS */
-        .division-details {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-top: -10px;
-            margin-bottom: 30px;
-            padding-left: 12px;
-            border-left: 1px solid rgba(212, 175, 55, 0.15);
-        }
-
-        /* REMASTERED QUOTE CONTAINER - LARGER AND ITALIC-ISH STYLE */
-        .signature-quote-container {
-            background-color: var(--bg-metallic);
-            border: 1px dashed rgba(212, 175, 55, 0.35);
+            flex-wrap: wrap;
+            gap: 16px;
             padding: 20px 24px;
-            border-radius: 4px;
-            margin-bottom: 30px;
+            background: rgba(3, 3, 5, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-left: 4px solid var(--gold-accent);
+            border-radius: 12px;
+            margin-bottom: 20px;
         }
 
-        .quote-header-tag {
-            color: var(--gold-primary);
-            font-size: 13px; /* Slightly larger heading font */
-            font-weight: bold;
-            margin-bottom: 8px;
+        .founder-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .founder-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(251, 191, 36, 0.15));
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--gold-accent);
+        }
+
+        .founder-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.3px;
+        }
+
+        .founder-handle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
+            color: var(--neon-green);
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 6px 12px;
+            border-radius: 8px;
         }
 
-        .quote-input-field {
-            color: #7a7a8a;
-            font-size: 16px; /* Expanded size loop for clear reading view */
-            margin: 0;
-            font-style: italic; /* Native italic-ish typography presentation */
-            line-height: 1.4;
+        .division-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
         }
 
-        /* INDUSTRIAL BASE FOOTER MARQUEE */
-        footer {
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-            padding-top: 22px;
-            text-align: center;
-            font-size: 16px;
-            font-weight: bold;
-            color: var(--gold-primary);
+        .division-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Story & Manifesto Typography */
+        .story-text {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .manifesto-box {
+            background: rgba(3, 3, 5, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-left: 3px solid var(--accent-primary);
+            border-radius: 10px;
+            padding: 22px 24px;
+        }
+
+        .manifesto-quote {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .manifesto-author {
+            font-size: 0.82rem;
+            font-weight: 700;
             letter-spacing: 1px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* --- STUDIO FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: rgba(3, 3, 5, 0.8);
+            padding: 36px 24px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 768px) {
+            main { margin-top: 36px; }
+            .studio-status { display: none; }
+            .studio-panel { padding: 24px 20px; }
+            .founder-card { flex-direction: column; align-items: flex-start; }
+            .footer-content { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
-
-    <div class="workspace-canvas">
-        
-        <div class="navigation-row">
-            <a href="https://shselite.vercel.app" class="back-link">&lt; Return to Homepage</a>
-        </div>
-
-        <header>
-            <h1>Shahadah Studios Elite</h1>
-            <div class="status-badge">Studio Profile</div>
-        </header>
-
-        <div class="grid-title">Studio Ownership</div>
-        
-        <div class="personnel-list">
-            <div class="personnel-node">
-                <span>Shahadah_Studios</span>
-                <span class="personnel-assignment">Founder &amp; Lead Architect</span>
-            </div>
-        </div>
-
-        <div class="division-details">
-            Grade 5 Engineering Division // Est. 2026<br>
-            All development operations, server configurations, and layout properties operate strictly under solo structural command chain whitelists.
-        </div>
-
-        <!-- REMASTERED WORKSPACE QUOTE BOX SECTION -->
-        <div class="signature-quote-container">
-            <div class="quote-header-tag">------------------ Our STORY --------------------</div>
-            <p class="quote-input-field">"My architectural journey began with the deployment of Bloxdworldcode. I engineered it to actively support the community by hosting vital world codes and command registries for Bloxd.io. I quickly witnessed a massive surge of engagement, with users utilizing the infrastructure to create their own lobbies and custom games—resulting in about 20 custom lobbies/games existing for it, all of them running at a premium high quality. As the days passed, I relentlessly pushed our engineering boundaries forward. I continue to code, optimize, and remaster our active repositories, driven by a permanent mission to serve and elevate our community—not just within Bloxd, but across the global web."</p><div class="quote-header-tag"><br>"True engineering is not defined by the lines of code I compile; it is driven by the absolute courage, strength, and vision I see and deploy within our community." <br> — SHAHADAH_STUDIOS</div> 
-        </div>
-
-      
+    <!-- Ambient Lighting & Grid Layer -->
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-strike"></div>
     </div>
 
+    <div id="main-site">
+        <header>
+            <nav>
+                <a href="https://shselite.vercel.app" class="mini-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-primary)">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    SHAHADAH STUDIOS ELITE
+                </a>
+                <div class="nav-right">
+                    <div class="studio-status">
+                        <span class="status-dot"></span>
+                        <span>All Systems Operational</span>
+                    </div>
+                    <ul>
+                        <li><a href="https://shselite.vercel.app#projects" class="nav-link">Releases</a></li>
+                        <li><a href="owner.html" class="nav-link active">Our Team</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="back-row">
+                <a href="https://shselite.vercel.app" class="back-btn">&larr; Return to Homepage</a>
+            </div>
+
+            <div class="page-header">
+                <div class="hero-badge">&#10022; Studio Profile &amp; Architecture</div>
+                <h1>Leadership &amp; Vision</h1>
+                <p class="subtitle">Meet the solo engineering command behind Shahadah Studios Elite and the story driving our independent web ecosystem.</p>
+            </div>
+
+            <section class="studio-panel">
+                <div class="panel-label">01 // Studio Ownership</div>
+                <div class="founder-card">
+                    <div class="founder-info">
+                        <div class="founder-avatar">SS</div>
+                        <div>
+                            <div class="founder-name">Shahadah_Studios</div>
+                            <div class="founder-handle">@ShahadahStudiosElite</div>
+                        </div>
+                    </div>
+                    <span class="role-badge">&#9733; Founder &amp; Lead Architect</span>
+                </div>
+                <div class="division-meta">
+                    <div class="division-tag"><strong>Division:</strong> Grade 5 Engineering Division // Est. 2026</div>
+                    <div class="division-tag"><strong>Governance:</strong> Solo Structural Command Chain Whitelists</div>
+                </div>
+            </section>
+
+            <section class="studio-panel">
+                <div class="panel-label">02 // Our Story</div>
+                <p class="story-text">"My architectural journey began with the deployment of <strong>BloxdWorldCode</strong>. I engineered it to actively support the community by hosting vital world codes and command registries for Bloxd.io. I quickly witnessed a massive surge of engagement, with users utilizing the infrastructure to create their own lobbies and custom games—resulting in about 20 custom lobbies and games existing for it, all of them running at a premium high quality. As the days passed, I relentlessly pushed our engineering boundaries forward. I continue to code, optimize, and remaster our active repositories, driven by a permanent mission to serve and elevate our community—not just within Bloxd, but across the global web."</p>
+                <div class="manifesto-box">
+                    <p class="manifesto-quote">"True engineering is not defined by the lines of code I compile; it is driven by the absolute courage, strength, and vision I see and deploy within our community."</p>
+                    <div class="manifesto-author">&mdash; SHAHADAH_STUDIOS</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div><span class="footer-brand">Shahadah Studios Elite</span> &mdash; Independent Web &amp; Game Architecture.</div>
+                <div class="footer-links">
+                    <a href="https://shselite.vercel.app">Homepage</a>
+                    <a href="https://shselite.vercel.app#projects">Portfolio</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Interactive mouse-tracking spotlight glow on studio panels
+        document.querySelectorAll('.studio-panel').forEach(panel => {
+            panel.addEventListener('mousemove', e => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
 </body>
 </html>
-
