@@ -32,8 +32,8 @@
                     <ul>
                         <li><a href="index.html#projects" class="nav-link">Releases</a></li>
                         <li><a href="changelog.html" class="nav-link">Changelog</a></li>
-                        <li><a href="faq/faq.html" class="nav-link">FAQ</a></li>
-                        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                        <li><a href="faq/index.html" class="nav-link">FAQ</a></li>
+                      
                         <li><a href="owner.html" class="nav-link">Our Team</a></li>
                     </ul>
                 </div>
@@ -61,7 +61,7 @@
                         <span class="email-address" id="studio-email">thedev@shselite.dynv6.net</span>
                         <div class="email-actions">
                             <button type="button" class="btn-copy" id="copy-btn">Copy Address</button>
-                            <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-mailto">Open in Gmail &nearr;</a>
+                            <a href="mailto:thedev@shselite.dynv6.net" class="btn-mailto">Open Mail App</a>
                         </div>
                     </div>
 
@@ -75,7 +75,7 @@
                 <section class="contact-panel">
                     <div class="panel-label">02 // Message Composer</div>
                     <h2>Send a Dispatch</h2>
-                    <p>Fill out the details below to automatically format and open your message inside Gmail in a new tab.</p>
+                    <p>Fill out the details below to automatically format and launch your message to our inbox.</p>
 
                     <form id="contact-form">
                         <div class="form-group">
@@ -114,8 +114,8 @@
                             <textarea id="message-body" placeholder="Describe your bug, idea, or inquiry in detail..." required></textarea>
                         </div>
 
-                        <button type="submit" class="submit-btn">Open in Gmail &nearr;</button>
-                        <div class="form-hint">Opens Gmail in a new tab pre-addressed to thedev@shselite.dynv6.net</div>
+                        <button type="submit" class="submit-btn">Compose &amp; Send Email &rarr;</button>
+                        <div class="form-hint">Opens your default email client pre-addressed to thedev@shselite.dynv6.net</div>
                     </form>
                 </section>
             </div>
@@ -172,8 +172,7 @@
                 `From: ${name}\nTopic: ${topic}\nProject: ${project}\n\nMessage:\n${body}`
             );
 
-            const gmailUrl = `https://google.com{encodeURIComponent(studioEmail)}&su=${subject}&body=${mailBody}`;
-            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            window.location.href = `mailto:${studioEmail}?subject=${subject}&body=${mailBody}`;
         });
     </script>
 </body>
