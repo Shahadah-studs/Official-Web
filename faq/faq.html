@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../SHSElite .png?v=final">
+    <title>FAQ &amp; Help // Shahadah Studios Elite</title>
+    <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-strike"></div>
+    </div>
+
+    <div id="main-site">
+        <header>
+            <nav>
+                <a href="../index.html" class="mini-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-primary)">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    SHAHADAH STUDIOS ELITE
+                </a>
+                <div class="nav-right">
+                    <div class="studio-status">
+                        <span class="status-dot"></span>
+                        <span>All Systems Operational</span>
+                    </div>
+                    <ul>
+                        <li><a href="../index.html#projects" class="nav-link">Releases</a></li>
+                        <li><a href="../changelog.html" class="nav-link">Changelog</a></li>
+                        <li><a href="faq.html" class="nav-link active">FAQ</a></li>
+                        <li><a href="../owner.html" class="nav-link">Our Team</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="back-row">
+                <a href="../index.html" class="back-btn">&larr; Return to Homepage</a>
+            </div>
+
+            <div class="page-header">
+                <div class="hero-badge">&#10022; Studio Knowledge Base</div>
+                <h1>Frequently Asked Questions</h1>
+                <p class="subtitle">Answers about our standalone architecture, Bloxd.io tools, browser games, and Islamic web applications.</p>
+            </div>
+
+            <div class="faq-controls">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="faq-search" placeholder="Search questions (e.g., BloxdWorldCode, BackRooms, Chromebooks, QuranHTML)...">
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All Topics</button>
+                    <button class="filter-btn" data-filter="studio">Studio &amp; Tech</button>
+                    <button class="filter-btn" data-filter="games">Games &amp; Bloxd</button>
+                    <button class="filter-btn" data-filter="apps">Islamic &amp; Web Apps</button>
+                </div>
+            </div>
+
+            <div class="faq-list" id="faq-list">
+                <details class="faq-item" data-category="studio" open>
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Studio &amp; Tech</span>
+                            What does "zero bloat dependencies" mean?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Every Shahadah Studios Elite website is engineered using clean, standalone HTML, CSS, and vanilla JavaScript without heavy third-party frameworks or ad trackers. This keeps load times near-instant and ensures smooth performance even on older laptops, mobile browsers, and low-spec Chromebooks.
+                    </div>
+                </details>
+
+                <details class="faq-item" data-category="games">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Games &amp; Bloxd</span>
+                            How do I use world codes and scripts from BloxdWorldCode?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Open <a href="https://bloxdworldcode.vercel.app" target="_blank" rel="noopener noreferrer">BloxdWorldCode</a>, select the world code, command snippet, or Picture Maker output you want, and copy it directly into your custom Bloxd.io lobby or world code block. All public scripts on BWC are free to use in your own custom lobbies.
+                    </div>
+                </details>
+
+                <details class="faq-item" data-category="games">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Games &amp; Bloxd</span>
+                            Do I need to download anything to play BackRooms: Level 0?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        No downloads or installers are needed. <a href="https://backrooms-mu-livid.vercel.app" target="_blank" rel="noopener noreferrer">BackRooms Web Lvl 0</a> runs 100% inside your web browser using BabylonJS and TypeScript. For the best experience, use a desktop browser with a mouse and keyboard (WASD to move, Shift to run, C to sneak, F for flashlight, and E to interact).
+                    </div>
+                </details>
+                <details class="faq-item" data-category="apps">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Islamic &amp; Web Apps</span>
+                            What is the difference between QuranHTML App and QuranHTML Generator?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <a href="https://vercel.app" target="_blank" rel="noopener noreferrer">QuranHTML App</a> is a fast, distraction-free web reader built to load cleanly on any screen size. <a href="https://wasmer.app" target="_blank" rel="noopener noreferrer">QuranHTML Generator</a> is a developer utility that converts pasted Arabic Mushaf lines into clean, ready-to-deploy HTML code for your own projects.
+                    </div>
+                </details>
+
+                <details class="faq-item" data-category="apps">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Islamic &amp; Web Apps</span>
+                            What is SahihFinder and how does it work?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        SahihFinder is our Islamic verification utility built to help users quickly check and distinguish authentic Islamic sources from unverified or fabricated quotes online, following the same fast, lightweight web principles as the rest of our suite.
+                    </div>
+                </details>
+
+                <details class="faq-item" data-category="games">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Games &amp; Bloxd</span>
+                            Why was Voax built for gamers?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Heavy chat apps can eat up RAM and drop frame rates while playing browser games like Bloxd.io. <a href="https://vercel.app" target="_blank" rel="noopener noreferrer">Voax</a> (built in collaboration with BloxdLabs) gives gamers a lightweight, zero-lag direct messaging tab that keeps your FPS smooth while chatting.
+                    </div>
+                </details>
+
+                <details class="faq-item" data-category="studio">
+                    <summary class="faq-question">
+                        <span class="q-left">
+                            <span class="q-tag">Studio &amp; Tech</span>
+                            Can I use Shahadah Studios Elite names, logos, or designs?
+                        </span>
+                        <span class="faq-chevron">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        You are welcome to share links to our apps and use public BloxdWorldCode scripts in your lobbies, but copying our official web titles, branding, or cloning our studio websites without explicit permission is prohibited. See our <a href="../terms.html">Terms of Service</a> for full details.
+                    </div>
+                </details>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                No matching questions found. Try clearing your search filter or browsing all topics.
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div><span class="footer-brand">Shahadah Studios Elite</span> &mdash; Independent Web &amp; Game Architecture.</div>
+                <div class="footer-links">
+                    <a href="../index.html">Homepage</a>
+                    <a href="../changelog.html">Changelog</a>
+                    
+                    <a href="../privacy.html">Privacy</a>
+                    <a href="../terms.html">Terms</a>
+                    <a href="../owner.html">Our Team</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('mousemove', e => {
+                const rect = item.getBoundingClientRect();
+                item.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                item.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const searchInput = document.getElementById('faq-search');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const faqItems = document.querySelectorAll('.faq-item');
+        const emptyState = document.getElementById('empty-state');
+        let activeCategory = 'all';
+
+        function filterFAQs() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            faqItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+                const text = item.textContent.toLowerCase();
+                const matchesCategory = activeCategory === 'all' || category === activeCategory;
+                const matchesSearch = text.includes(query);
+
+                if (matchesCategory && matchesSearch) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', filterFAQs);
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.getAttribute('data-filter');
+                filterFAQs();
+            });
+        });
+    </script>
+</body>
+</html>
