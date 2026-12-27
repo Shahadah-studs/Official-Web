@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/SHSElite .png?v=final">
+    <title>Contact &amp; Support // Shahadah Studios Elite</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-strike"></div>
+    </div>
+
+    <div id="main-site">
+        <header>
+            <nav>
+                <a href="index.html" class="mini-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-primary)">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    SHAHADAH STUDIOS ELITE
+                </a>
+                <div class="nav-right">
+                    <div class="studio-status">
+                        <span class="status-dot"></span>
+                        <span>All Systems Operational</span>
+                    </div>
+                    <ul>
+                        <li><a href="index.html#projects" class="nav-link">Releases</a></li>
+                        <li><a href="changelog.html" class="nav-link">Changelog</a></li>
+                        <li><a href="faq/index.html" class="nav-link">FAQ</a></li>
+                      
+                        <li><a href="owner.html" class="nav-link">Our Team</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="back-row">
+                <a href="index.html" class="back-btn">&larr; Return to Homepage</a>
+            </div>
+
+            <div class="page-header">
+                <div class="hero-badge">&#10022; Direct Developer Dispatch</div>
+                <h1>Contact the Studio</h1>
+                <p class="subtitle">Report a bug, submit BloxdWorldCode scripts, inquire about collaborations, or reach the engineering team directly.</p>
+            </div>
+
+            <div class="contact-grid">
+                <section class="contact-panel">
+                    <div class="panel-label">01 // Direct Studio Inbox</div>
+                    <h2>Official Dev Email</h2>
+                    <p>All inquiries route straight to the Shahadah Studios Elite development desk.</p>
+
+                    <div class="email-box">
+                        <span class="email-address" id="studio-email">thedev@shselite.dynv6.net</span>
+                        <div class="email-actions">
+                            <button type="button" class="btn-copy" id="copy-btn">Copy Address</button>
+                            <a href="mailto:thedev@shselite.dynv6.net" class="btn-mailto">Open Mail App</a>
+                        </div>
+                    </div>
+
+                    <ul class="response-notes">
+                        <li><strong>Bug Reports:</strong> Include your browser name and which app or game you were using.</li>
+                        <li><strong>Code Submissions:</strong> Paste your Bloxd.io world code or describe what it builds.</li>
+                        <li><strong>Partnerships &amp; Licensing:</strong> For channel spotlights or official web title permissions.</li>
+                    </ul>
+                </section>
+
+                <section class="contact-panel">
+                    <div class="panel-label">02 // Message Composer</div>
+                    <h2>Send a Dispatch</h2>
+                    <p>Fill out the details below to automatically format and launch your message to our inbox.</p>
+
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="sender-name">Your Name or Gamertag</label>
+                            <input type="text" id="sender-name" placeholder="e.g., Alex / BloxdBuilder99" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="topic-select">Topic</label>
+                            <select id="topic-select">
+                                <option value="Bug Report">Bug Report</option>
+                                <option value="BloxdWorldCode Submission">BloxdWorldCode Submission</option>
+                                <option value="Custom Web Build / Collab">Custom Web Build / Collaboration</option>
+                                <option value="Feedback / Feature Idea">Feedback / Feature Idea</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="project-select">Related Project</label>
+                            <select id="project-select">
+                                <option value="General / Studio Portal">General / Studio Portal</option>
+                                <option value="BackRooms Web Lvl 0">BackRooms Web Lvl 0</option>
+                                <option value="BloxdWorldCode">BloxdWorldCode</option>
+                                <option value="Voax">Voax</option>
+                                <option value="ShahadahAI">ShahadahAI</option>
+                                <option value="QuranHTML App / Generator">QuranHTML App / Generator</option>
+                                <option value="SahihFinder">SahihFinder</option>
+                                <option value="PA Halal Kitchen">PA Halal Kitchen</option>
+                                <option value="Xyz">Xyz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message-body">Message</label>
+                            <textarea id="message-body" placeholder="Describe your bug, idea, or inquiry in detail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Compose &amp; Send Email &rarr;</button>
+                        <div class="form-hint">Opens your default email client pre-addressed to thedev@shselite.dynv6.net</div>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div><span class="footer-brand">Shahadah Studios Elite</span> &mdash; Independent Web &amp; Game Architecture.</div>
+                <div class="footer-links">
+                    <a href="index.html">Homepage</a>
+                    <a href="changelog.html">Changelog</a>
+                    <a href="faq/faq.html">FAQ</a>
+                    <a href="contact.html" class="active">Contact</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="owner.html">Our Team</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.contact-panel').forEach(panel => {
+            panel.addEventListener('mousemove', e => {
+                const rect = panel.getBoundingClientRect();
+                panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const copyBtn = document.getElementById('copy-btn');
+        const studioEmail = 'thedev@shselite.dynv6.net';
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(studioEmail).then(() => {
+                copyBtn.textContent = 'Copied!';
+                copyBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy Address';
+                    copyBtn.classList.remove('copied');
+                }, 2200);
+            });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const topic = document.getElementById('topic-select').value;
+            const project = document.getElementById('project-select').value;
+            const body = document.getElementById('message-body').value.trim();
+
+            const subject = encodeURIComponent(`[SHS Elite - ${topic}] ${project} (${name})`);
+            const mailBody = encodeURIComponent(
+                `From: ${name}\nTopic: ${topic}\nProject: ${project}\n\nMessage:\n${body}`
+            );
+
+            window.location.href = `mailto:${studioEmail}?subject=${subject}&body=${mailBody}`;
+        });
+    </script>
+</body>
+</html>
