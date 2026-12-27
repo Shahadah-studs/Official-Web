@@ -533,9 +533,25 @@ footer {
 }
 
 @media (max-width: 768px) {
-    main { margin-top: 36px; }
-    .studio-status { display: none; }
-    .faq-question { padding: 18px 20px; font-size: 1rem; }
-    .faq-answer { padding: 14px 20px 20px 20px; }
-    .footer-content { flex-direction: column; text-align: center; }
+    main {
+        margin-top: 36px;
+    }
+
+    .studio-status {
+        display: none;
+    }
+
+    .faq-question {
+        padding: 18px 20px;
+        font-size: 1rem;
+    }
+
+    .faq-answer {
+        padding: 14px 20px 20px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
 }
