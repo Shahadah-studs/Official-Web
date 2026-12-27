@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/SHSElite .png?v=final">
+    <title>Terms of Service // Shahadah Studios Elite</title>
+    <link rel="stylesheet" href="terms.css">
+</head>
+<body>
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-strike"></div>
+    </div>
+
+    <div id="main-site">
+        <header>
+            <nav>
+                <a href="index.html" class="mini-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--accent-primary)">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    SHAHADAH STUDIOS ELITE
+                </a>
+                <div class="nav-right">
+                    <div class="studio-status">
+                        <span class="status-dot"></span>
+                        <span>All Systems Operational</span>
+                    </div>
+                    <ul>
+                        <li><a href="index.html#projects" class="nav-link">Releases</a></li>
+                        <li><a href="changelog.html" class="nav-link">Changelog</a></li>
+                        <li><a href="owner.html" class="nav-link">Our Team</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="back-row">
+                <a href="index.html" class="back-btn">&larr; Return to Homepage</a>
+            </div>
+
+            <div class="page-header">
+                <div class="hero-badge">&#10022; Studio Governance &amp; Licensing</div>
+                <h1>Terms of Service</h1>
+                <p class="subtitle">Rules, intellectual property protections, and usage guidelines across all Shahadah Studios Elite platforms.</p>
+                <span class="meta-date">Last Updated: December 26, 2026</span>
+            </div>
+
+            <section class="terms-panel">
+                <div class="panel-label">01 // Acceptance of Terms</div>
+                <h2>Accessing Studio Properties</h2>
+                <p>By accessing or using any website, game, tool, or repository operated by <strong>Shahadah Studios Elite</strong> (including Voax, ShahadahAI, BloxdWorldCode, QuranHTML, PA Halal Kitchen, Xyz, and BackRooms Web), you agree to abide by these Terms of Service.</p>
+            </section>
+
+            <section class="terms-panel">
+                <div class="panel-label">02 // Brand &amp; Title Licensing</div>
+                <h2>Intellectual Property Protection</h2>
+                <p>All studio branding, logos, custom architectures, UI designs, and original web titles belong exclusively to <strong>Shahadah Studios Elite</strong>.</p>
+                <ul class="terms-list">
+                    <li><strong>No Unauthorized Title Cloning:</strong> You may not copy, clone, or deploy websites using our official web titles, studio names, or logos without explicit written permission from Shahadah_Studios.</li>
+                    <li><strong>Community Code Usage:</strong> Public world codes and snippets shared on <strong>BloxdWorldCode</strong> may be used freely inside your personal Bloxd.io lobbies and custom games.</li>
+                </ul>
+            </section>
+
+            <section class="terms-panel">
+                <div class="panel-label">03 // Acceptable Conduct</div>
+                <h2>Community &amp; Network Safety</h2>
+                <p>When using interactive services such as <strong>Voax</strong> or <strong>Xyz</strong>, you agree not to:</p>
+                <ul class="terms-list">
+                    <li>Attempt to exploit, DDoS, scrape, or disrupt our servers or client-side architectures.</li>
+                    <li>Share malicious links, spam, harassment, or unlawful content inside chat rooms or community feeds.</li>
+                    <li>Impersonate Shahadah Studios Elite founders, staff, or official partners (such as BloxdLabs or CinderHex_YT).</li>
+                </ul>
+            </section>
+
+            <section class="terms-panel">
+                <div class="panel-label">04 // Disclaimer of Warranties</div>
+                <h2>"As-Is" Experimental Releases</h2>
+                <p>Our tools, AI emulators, and WebGL browser games are provided on an "as-is" and "as-available" basis. While we engineer every project for maximum stability and zero lag, Shahadah Studios Elite is not liable for temporary downtime, browser compatibility quirks, or loss of local session data.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div><span class="footer-brand">Shahadah Studios Elite</span> &mdash; Independent Web &amp; Game Architecture.</div>
+                <div class="footer-links">
+                    <a href="index.html">Homepage</a>
+                    <a href="changelog.html">Changelog</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="owner.html">Our Team</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.terms-panel').forEach(panel => {
+            panel.addEventListener('mousemove', e => {
+                const rect = panel.getBoundingClientRect();
+                panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+    </script>
+</body>
+</html>
