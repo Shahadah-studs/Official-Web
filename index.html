@@ -561,6 +561,294 @@
             .project-grid { grid-template-columns: 1fr; }
             .footer-content { flex-direction: column; text-align: center; }
         }
+   :root {
+    --ny-gold: #fbbf24;
+    --ny-gold-glow: rgba(251, 191, 36, 0.25);
+}
+
+.beam-gold {
+    top: 8%;
+    left: 32%;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+    animation: driftGold 18s ease-in-out infinite alternate;
+}
+
+@keyframes driftGold {
+    0% { transform: translate(-6vw, -4vh) scale(0.95); opacity: 0.14; }
+    50% { opacity: 0.24; }
+    100% { transform: translate(8vw, 6vh) scale(1.12); opacity: 0.16; }
+}
+
+#fireworks-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9998;
+    pointer-events: none;
+}
+
+.ny-banner {
+    background: linear-gradient(135deg, rgba(14, 16, 23, 0.88), rgba(25, 22, 14, 0.85));
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75), 0 0 30px rgba(251, 191, 36, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    text-align: left;
+}
+
+.ny-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ny-gold), var(--accent-primary), transparent);
+}
+
+.ny-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--ny-gold);
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+}
+
+.ny-title {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 850;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.ny-sub {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    max-width: 480px;
+    line-height: 1.5;
+}
+
+.ny-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.countdown-grid {
+    display: flex;
+    gap: 10px;
+}
+
+.time-box {
+    background: rgba(3, 3, 5, 0.75);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 68px;
+    text-align: center;
+}
+
+.time-val {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--ny-gold);
+    line-height: 1.1;
+}
+
+.time-lbl {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+.fireworks-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.16));
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    white-space: nowrap;
+}
+
+.fireworks-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--ny-gold);
+    box-shadow: 0 8px 25px -5px rgba(251, 191, 36, 0.35);
+}
+
+.roadmap-section {
+    margin-bottom: 64px;
+    text-align: left;
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+}
+
+.recap-card,
+.upcoming-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+}
+
+.recap-card {
+    border-color: rgba(251, 191, 36, 0.22);
+}
+
+.upcoming-card {
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+.card-kicker {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.kicker-gold {
+    color: var(--ny-gold);
+}
+
+.kicker-cyan {
+    color: var(--accent-primary);
+}
+
+.recap-card h3,
+.upcoming-card h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.recap-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.stat-pill {
+    background: rgba(3, 3, 5, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.stat-pill strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--ny-gold);
+    font-weight: 800;
+}
+
+.stat-pill span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.incoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.incoming-item {
+    background: rgba(3, 3, 5, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.incoming-item:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateX(4px);
+}
+
+.incoming-info h4 {
+    font-size: 1rem;
+    font-weight: 750;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.incoming-info p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.eta-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent-primary);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ny-banner {
+        padding: 24px 20px;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -569,8 +857,10 @@
         <div class="bg-grid"></div>
         <div class="light-beam beam-1"></div>
         <div class="light-beam beam-2"></div>
+        <div class="light-beam beam-gold"></div>
         <div class="light-strike"></div>
     </div>
+<canvas id="fireworks-canvas"></canvas>
 
     <!-- Studio Intro Overlay -->
     <div id="intro-overlay">
@@ -618,6 +908,97 @@
                     <div class="metric-item"><strong>100%</strong> Standalone Web Core</div>
                 </div>
             </section>
+<section class="ny-banner" id="ny-banner">
+    <div>
+        <div class="ny-tag" id="ny-badge">&#10022; New Year 2027 Live Event</div>
+        <h2 class="ny-title" id="ny-heading">Countdown to 2027</h2>
+        <p class="ny-sub" id="ny-desc">Celebrating a massive 2026 of standalone web &amp; game engineering—and launching into 2027 with new titles.</p>
+    </div>
+
+    <div class="ny-right">
+        <div class="countdown-grid" id="countdown-grid">
+            <div class="time-box">
+                <span class="time-val" id="cd-hours">00</span>
+                <span class="time-lbl">Hours</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="cd-mins">00</span>
+                <span class="time-lbl">Mins</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="cd-secs">00</span>
+                <span class="time-lbl">Secs</span>
+            </div>
+        </div>
+        <button type="button" class="fireworks-btn" id="launch-fw-btn">&#10024; Launch 2027 Fireworks</button>
+    </div>
+</section>
+
+<section class="roadmap-section">
+    <div class="section-header">
+        <span class="section-title">Year in Review &amp; Next Gen</span>
+        <span class="project-count">2026 &rarr; 2027</span>
+    </div>
+
+    <div class="roadmap-grid">
+        <div class="recap-card">
+            <span class="card-kicker kicker-gold">2026 Studio Wrapped</span>
+            <h3>Built From Zero Bloat</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+                From launching BloxdWorldCode to shipping 3D WebGL horror and Islamic web tools, 2026 proved standalone architecture wins.
+            </p>
+            <div class="recap-stats">
+                <div class="stat-pill">
+                    <strong>10+</strong>
+                    <span>Live Web Deployments</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>20+</strong>
+                    <span>Custom Bloxd Lobbies</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>0ms</strong>
+                    <span>Framework Overhead</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>100%</strong>
+                    <span>Standalone Core</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="upcoming-card">
+            <span class="card-kicker kicker-cyan">Incoming in 2027</span>
+            <h3>2027 Studio Roadmap</h3>
+
+            <div class="incoming-list">
+                <div class="incoming-item">
+                    <div class="incoming-info">
+                        <h4>&#129503; ZombLypse</h4>
+                        <p>Browser survival horror game engineered for tense, high-FPS action with zero downloads.</p>
+                    </div>
+                    <span class="eta-badge">2027 Release</span>
+                </div>
+
+                <div class="incoming-item">
+                    <div class="incoming-info">
+                        <h4>&#128664; Calm Roads</h4>
+                        <p>Endless zen driving game built for smooth, atmospheric cruising directly on the web.</p>
+                    </div>
+                    <span class="eta-badge">2027 Release</span>
+                </div>
+
+                <div class="incoming-item">
+                    <div class="incoming-info">
+                        <h4>&#128214; QuranHTML V0.2</h4>
+                        <p>Major Surah expansion for our ultra-accessible, zero-lag Quran web reader.</p>
+                    </div>
+                    <span class="eta-badge">In Dev</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
             <section id="projects">
                 <div class="section-header">
@@ -772,6 +1153,112 @@
                 card.style.setProperty('--mouse-y', `${y}px`);
             });
         });
+  const canvas = document.getElementById('fireworks-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let fwActive = false;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const fwColors = ['#38bdf8', '#818cf8', '#fbbf24', '#10b981', '#ffffff'];
+
+function createBurst(x, y) {
+    const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+    for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() * 0.15);
+        const speed = 1.8 + Math.random() * 4.2;
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.012,
+            color,
+            size: 1.8 + Math.random() * 1.8
+        });
+    }
+}
+
+function triggerFireworksShow(burstCount = 7) {
+    fwActive = true;
+    for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+            const x = canvas.width * (0.18 + Math.random() * 0.64);
+            const y = canvas.height * (0.15 + Math.random() * 0.42);
+            createBurst(x, y);
+        }, i * 320);
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+    requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+document.getElementById('launch-fw-btn').addEventListener('click', () => {
+    triggerFireworksShow(8);
+});
+
+const target2027 = new Date('January 1, 2027 00:00:00').getTime();
+let midnightCelebrated = false;
+
+function updateCountdown() {
+    const now = Date.now();
+    const diff = target2027 - now;
+
+    if (diff <= 0) {
+        document.getElementById('ny-badge').innerHTML = '&#10022; HAPPY NEW YEAR 2027 // SHS ELITE';
+        document.getElementById('ny-heading').textContent = 'Welcome to 2027!';
+        document.getElementById('ny-desc').textContent = 'Thank you for building and playing with Shahadah Studios Elite. Get ready for ZombLypse and Calm Roads!';
+        document.getElementById('countdown-grid').style.display = 'none';
+        if (!midnightCelebrated) {
+            midnightCelebrated = true;
+            triggerFireworksShow(12);
+        }
+        return;
+    }
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
     </script>
 </body>
 </html>
